@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | Music Mystery</title>
+    <link rel="icon" type="image/png" href="pictures/header.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body onload="activateVibe(); document.body.classList.add('fade-in');">
+<style>
+    .des {
+        margin-bottom: 10px;
+    }
+</style>
+    <div class="magnetic-wrap" id="nav-trigger">
+        <div class="menu-btn" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <nav id="glass-dock">
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="albums.html">Albums</a>
+            <a href="artists.html">Artist</a>
+            <a href="#about" onclick="toggleNav()">About</a>
+            <div class="close-dock" onclick="toggleNav()">×</div>
+        </div>
+    </nav>
+
+    <button id="backToTop" title="Go to top">
+    <img src="icons/up.png" alt="Top" class="top-icon">
+    </button>
+        
+    <style>
+    .des {
+        margin-bottom: 10px;
+    }
+
+    /* --- New Responsive CSS --- */
+    .responsive-split {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: -20px; /* Adds breathing room between the two blocks */
+        padding: 40px 20px;
+        flex-direction: row; /* Default: Side by side for desktops */
+    }
+
+    /* Ensures both children take up equal space side-by-side */
+    .responsive-split > div {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Mobile & Tablet View: Stacks the elements vertically */
+    @media (max-width: 900px) {
+        .responsive-split {
+            flex-direction: column;
+            gap: 10px; /* Reduces gap slightly on mobile */
+            margin-top: 60px; /* Prevents overlap with your fixed nav */
+        }
+    }
+</style>
+
+<section class="content-section responsive-split" style="min-height: 75vh; border-bottom: 1px solid rgba(255,255,255,0.2);">
+        
+    <div>
+        <div class="glass-card" style="text-align: center; max-width: 600px; padding: 50px 30px; width: 100%;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 15px; color: var(--green, #6c9e6e);">The Stage is Being Set</h1>
+            <p style="line-height: 1.6; color: #aaa; font-weight: 100; margin: 0px; margin-top:0px; text-align: left;">
+                We are currently building out the user profile features. Soon, you'll be able to curate your ultimate late-night drive playlists and save your favorite albums. Drop your email below to get VIP access the moment user accounts go live!
+            </p>
+            
+            <form id="notifyForm" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                <input type="email" id="emailInput" placeholder="Enter your email..." required 
+                    style="padding: 12px 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: #fff; width: 60%; min-width: 200px; outline: none;">
+                <button type="submit" 
+                    style="padding: 12px 25px; border-radius: 30px; border: none; background-color: var(--green, #6c9e6e); color: #121212; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                    Notify Me
+                </button>
+            </form>
+
+            <div id="success-message" style="display: none; color: #d1ffd4; font-weight: bold; margin-top: 20px; font-size: 1.2rem;">
+                Musics on! You're on the guest list.
+            </div>
+        </div>
+    </div>
+
+    <div class="description" style="width: 100%;">
+        <header class="hero" style="width: 100%; display: flex; justify-content: center; border-left: 1px solid rgba(255,255,255,0.2); box-sizing: border-box;">
+            <div class="card"
+            style="
+            display: block;
+            margin: 10px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            box-sizing: border-box;
+            "
+            >
+                <span class="tag">Welcome to</span>
+                <h1 style="font-size: 3.5rem; margin-top: 20px; color: var(--green, #6c9e6e);">The Rabbit App</h1>
+                <p style="line-height: 1.2; color: #aaa; font-weight: 200; margin: 20px auto 0; backdrop-filter: blur(20px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); padding: 20px;">
+                Think of Music Mystery (what we like to call The Rabbit Hole) as your personal indie music archive. It’s made for people who really care about what they listen to. We ditched the boring algorithms so you can actually explore and discover cool new tracks, almost like flipping through records at a vintage shop.</p>
+            </div>
+        </header>
+    </div>
+
+</section>
+
+    <section style="padding-top: 50px; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+
+                <div class="card"
+                style="
+                display: block;
+                max-width: 70%;
+                margin: 0 auto;
+                text-align: left;
+                border-radius: 30px;"
+                >
+                    <h1 style="font-size: 20px; margin-top: 10px; margin-bottom: 10px; color: var(--green, #6c9e6e);">Core Vision and Curation</h1>
+                    <p style="font-size: 14px; line-height: 1.2; color: #aaa; font-weight: 200; backdrop-filter: blur(20px); border-radius: 20px; border-top-left-radius: 0px; border: 1px solid rgba(255,255,255,0.2); padding: 30px;">
+                    The platform specializes in bridging diverse yet complementary musical genres, seamlessly transitioning from the electric momentum of alternative pop and synth-wave to the quiet introspection of indie folk. By spotlighting a carefully selected spectrum of artists—ranging from experimental pioneers to contemporary icons—The Rabbit Hole provides a refined auditory journey tailored for late-night drives, focused work sessions, and immersive listening.                
+                </p>
+                </div>
+    
+                <div class="card"
+                style="
+                display: block;
+                max-width: 70%;
+                margin: 0 auto;
+                text-align: left;
+                border-radius: 30px;"
+                >
+                    <h1 style="font-size: 20px; margin-top: 10px; margin-bottom: 10px; color: var(--green, #6c9e6e);">Key Platform Features</h1>
+                    <p style="font-size: 14px; line-height: 1.2; color: #aaa; font-weight: 200; backdrop-filter: blur(20px); border-radius: 20px; border-top-left-radius: 0px; border: 1px solid rgba(255,255,255,0.2); padding: 30px;">
+                        <em>Immersive User Interface: </em><br>The application utilizes a sleek, dark-mode aesthetic featuring "glassmorphism" design elements, magnetic navigation, and interactive carousels to create a premium, distraction-free environment.
+                        <br><br>
+                        <em>Curated Archives:</em><br>Users can explore detailed profiles and featured discographies of essential artists, accompanied by critical insights into their unique sonic contributions and genres.
+                        <br><br>
+                        <em>Dynamic Search and Discovery:</em><br>Integrated live-search functionality allows users to effortlessly locate specific albums, artists, or genres without interrupting the visual experience.
+                        <br><br>
+                        <em>Collaborative Curation (Upcoming):</em><br>Future iterations of the platform will introduce comprehensive user account functionality. This will empower users to transition from passive listeners to active curators, enabling them to build personal profiles, archive favorite albums, and construct bespoke playlists that reflect their individual sonic identities.
+                    </p>
+                </div>
+    
+   
+                <div class="card"
+                style="
+                display: block;
+                max-width: 70%;
+                margin: 0 auto;
+                text-align: left;
+                border-radius: 30px;"
+                >
+                <h1 style="font-size: 20px; margin-bottom: 10px; margin-top: 10px; color: var(--green, #6c9e6e);">Music Mission</h1>
+                <p style="font-size: 14px; line-height: 1.2; color: #aaa; font-weight: 200; backdrop-filter: blur(20px); border-radius: 20px; border-top-left-radius: 0px; border: 1px solid rgba(255,255,255,0.2); padding: 30px;">
+                    Music Mystery is not merely a background listening utility; it is a collaborative digital canvas. It aims to elevate the modern digital music experience by fostering a space where users can explore the textures and tones that shape their vision and build their own definitive musical landscape.            
+                </p>
+                </div>    
+    </section>
+
+    <section class="content-section" id="about">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">About Us</h2>
+        <div class="about">
+            <h1 style="font-size: 2.5rem; margin: 0 0 15px 0; color: #fff;">Welcome to The Rabbit Hole</h1>
+            <p style="line-height: 1.6; color: #aaa; font-weight: 100; font-size: 12px;">
+                Music isn't just background noise; it’s the architecture of our memories. <strong>Music Mystery</strong> is a curated digital crate-digging experience designed for those who listen deeply. We built this space to bridge the gap between the electric pulse of alternative pop and the quiet introspection of indie folk.
+                <br><br>
+                But this isn't just about our favorite tracks—it’s about yours. Music Mystery is a collaborative canvas. We invite you to create your own profile, curate your ultimate late-night drive playlists, and spotlight the artists that shape your world. Don't just explore our rabbit hole—build your own. Sign up and start curating your sonic identity today.
+                <br><br id="contact">
+                Contact Info
+                <br>
+                email: markpalmared1989@gmail.com
+                <br>
+                Phone Number: 0946-111-3645
+                <br>
+                Instagram: @markpalms
+            </p>
+            <div class="cta-container">
+                <a href="account.html" class="cta-button" style="margin-bottom: 20px;">Create Your Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="homepage.html">Home</a>
+                <a href="albums.html">Albums</a>
+                <a href="artists.html">Artists</a>
+                <a href="homepage.html#about" onclick="toggleNav()">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Artist Socials</h3>
+                <a href="https://instagram.com/taylorswift" target="_blank">Taylor Swift</a>
+                <a href="https://instagram.com/billieeilish" target="_blank">Billie Eilish</a>
+                <a href="https://instagram.com/matthewmaltese" target="_blank">Matt Maltese</a>
+                <a href="artists.html">View All Artists</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>My Account</h3>
+                <a href="account.html">Create Profile</a>
+                <a href="#">My Playlists</a>
+                <a href="#">Saved Albums</a>
+                <a href="#">Settings</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>About Me</h3>
+                <a href="https://instagram.com/markpalms">Mark Palma</a>
+                <a href="homepage.html#about">The Project Info</a>
+                <a href="https://linkedin.com/in/mark-palma-6723403aa">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Mark Palma. For Educational Purposes.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Handle the "Coming Soon" form submission
+            $('#notifyForm').on('submit', function(event) {
+                event.preventDefault(); // Stop page from refreshing
+                
+                // Hide form, show success text
+                $(this).fadeOut(300, function() {
+                    $('#success-message').fadeIn(300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

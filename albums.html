@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albums - Music Mystery</title>
+    <link rel="icon" type="image/png" href="pictures/header.png">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* --- Existing Header Styles --- */
+        .albums-header {
+            text-align: center;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.308);
+            padding: 30px 8% 40px; 
+        }
+        
+        .albums-header h1 {
+            font-size: clamp(24px, 6vw, 38px);
+            color: #6c9e6e;
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            padding-top: 0px;
+        }
+        
+        .albums-header p {
+            color: #aaa;
+            font-size: clamp(8px, 6vw, 16px);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.0;
+            font-weight: 100;
+            text-align: left;
+        }
+
+        /* --- 1-COLUMN ALBUM LAYOUT --- */
+        .album-detail-page {
+            padding: 60px 5% 80px; 
+            max-width: 800px; 
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 60px; 
+        }
+
+        .album-full-card {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+            border-radius: 30px;
+            border-top-left-radius: 0px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: left;
+        }
+
+        .album-full-card .cover-image {
+            width: 100%;
+            max-width: 95%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            margin-bottom: 30px;
+        }
+
+        .album-content {
+            width: 100%;
+        }
+
+        .album-header-info {
+            text-align: left;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            /* border-bottom: 1px solid rgba(255, 255, 255, 0.1); */
+        }
+
+        .album-title {
+            font-size: clamp(15px, 5vw, 30px);
+            text-transform: uppercase;
+            color: #fff;
+            margin: 0 0 5px 0;
+            line-height: 1.1;
+        }
+
+        .artist-name {
+            font-size: 1.5rem;
+            color: var(--green, #6c9e6e);
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        .release-date {
+            font-size: 10px;
+            color: #aaa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            font-size: 1.2rem;
+            color: #fff;
+            margin: 25px 0 15px 0;
+            border-left: 3px solid var(--green, #6c9e6e);
+            padding-left: 10px;
+        }
+
+        .tracklist {
+            list-style-position: inside;
+            padding: 0;
+            margin: 0 0 30px 0;
+            color: #ddd;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .tracklist li {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 8px 0;
+            display: flex; /* This allows us to push elements apart */
+            justify-content: space-between; /* Pushes name to left, time to right */
+            align-items: center;
+        }
+
+        .track-duration {
+            color: #888;
+            font-size: 0.9rem;
+            font-family: monospace; /* Gives numbers a clean, uniform look */
+        }
+
+        .album-text-block {
+            color: #bbb;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .review-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 2px solid #d1ffd4;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        .review-score {
+            display: block;
+            font-weight: bold;
+            color: var(--green, #6c9e6e);
+            font-style: normal;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .credits {
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* Container to keep it centered and spaced out from the header */
+.filter-wrapper {
+    display: flex;          /* This puts items side-by-side */
+    align-items: center;    /* This vertically centers the text with the box */
+    justify-content: center; /* This centers the whole group on the page */
+    gap: 15px;
+    text-align: center;
+    margin: 40px auto;
+    font-family: inherit; /* Matches the rest of your site */
+    margin-bottom: 0px;
+}
+
+/* The actual Dropdown Box */
+.vibe-dropdown {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #333;
+    background-color: #6c9e6ed0;
+    border-radius: 10px; /* Matches standard modern UI */
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    width: 250px; /* Gives it a consistent width */
+}
+
+/* Changes border color when you hover over it */
+.vibe-dropdown:hover {
+    border-color: #aaa;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Style for the label next to the dropdown */
+.filter-label {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    font-weight: bold;
+}
+
+        @media (max-width: 600px) {
+            .album-full-card { padding: 25px 15px; border-radius: 20px; border-top-left-radius: 0px; border: none; }
+            .album-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body onload="document.body.classList.add('visible');">
+
+    <div class="magnetic-wrap" id="nav-trigger">
+        <div class="menu-btn" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <nav id="glass-dock">
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="albums.html" style="color: #d1ffd4; text-shadow: 0 0 10px rgba(209, 255, 212, 0.5);">Albums</a>
+            <a href="artists.html">Artist</a>
+            <a href="#about">About</a>
+            <div class="close-dock" onclick="toggleNav()">×</div>
+        </div>
+    </nav>
+
+    <header class="albums-header">
+        <h1>The Archives</h1>
+        <p>Welcome to the collection. Browse through our top picks, find some hidden gems, and discover your next favorite track. These are the records we keep on repeat—we hope you love them too.</p>
+    </header>
+
+    <div class="filter-wrapper">
+    <label for="vibe-select" class="filter-label">Sort by Genre / Vibe</label>
+        <select id="vibe-select" class="vibe-dropdown" onchange="filterVibe(this.value)">
+            <option value="all">Everything</option>
+            <option value="sad">Sad / Moody</option>
+            <option value="pop">Pop</option>
+            <option value="rock">Rock / Classic</option>
+            <option value="folk">Indie / Folk</option>
+        </select>
+    </div>
+
+    <button id="backToTop" title="Go to top">
+    <img src="icons/up.png" alt="Top" class="top-icon">
+    </button>
+
+    <div class="album-detail-page">
+
+        <div class="album-full-card" data-vibe="sad pop">
+            <img  alt="Hit Me Hard And Soft Cover" class="cover-image" src="albums/billie.png" id="hmhas">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">HIT ME HARD AND SOFT</h1>
+                    <h2 class="artist-name">Billie Eilish</h2>
+                    <span class="release-date">Released: May 17, 2024</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">SKINNY</span>
+                        <span class="track-duration">3:39</span>
+                    </li>
+                    <li>
+                        <span class="track-name">LUNCH</span>
+                        <span class="track-duration">2:59</span>
+                    </li>
+                    <li>
+                        <span class="track-name">CHIHIRO</span>
+                        <span class="track-duration">5:03</span>
+                    </li>
+                    <li>
+                        <span class="track-name">BIRDS OF A FEATHER</span>
+                        <span class="track-duration">3:30</span>
+                    </li>
+                    <li>
+                        <span class="track-name">WILDFLOWER</span>
+                        <span class="track-duration">4:21</span>
+                    </li>
+                    <li>
+                        <span class="track-name">THE GREATEST</span>
+                        <span class="track-duration">4:53</span>
+                    </li>
+                    <li>
+                        <span class="track-name">L'AMOUR DE MA VIE</span>
+                        <span class="track-duration">5:33</span>
+                    </li>
+                    <li>
+                        <span class="track-name">THE DINER</span>
+                        <span class="track-duration">3:06</span>
+                    </li>
+                    <li>
+                        <span class="track-name">BITTERSUITE</span>
+                        <span class="track-duration">4:58</span>
+                    </li>
+                    <li>
+                        <span class="track-name">BLUE</span>
+                        <span class="track-duration">5:43</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">
+A moody, genre-bending ride that hits exactly like the title says. It’s got deep bass, delicate vocals, and feels like catching up with an older, wiser Billie who isn't afraid to experiment.                </p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"A masterclass in restraint and explosive emotion. Eilish and O'Connell have crafted their most mature and sonically adventurous project to date."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Billie Eilish O'Connell & Finneas O'Connell<br><strong>Produced By:</strong> FINNEAS</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="folk sad pop">
+            <img  alt="Carrie & Lowell Cover" class="cover-image" src="albums/carrieandlowell.png" id="carrieandlowell">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Carrie & Lowell</h1>
+                    <h2 class="artist-name">Sufjan Stevens</h2>
+                    <span class="release-date">Released: March 31, 2015</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Death with Dignity</span>
+                        <span class="track-duration">3:59</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Should Have Known Better</span>
+                        <span class="track-duration">5:07</span>
+                    </li>
+                    <li>
+                        <span class="track-name">All of Me Wants All of You</span>
+                        <span class="track-duration">3:41</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Drawn to the Blood</span>
+                        <span class="track-duration">3:18</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Fourth of July</span>
+                        <span class="track-duration">4:39</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The Only Thing</span>
+                        <span class="track-duration">4:44</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Carrie & Lowell</span>
+                        <span class="track-duration">3:14</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Eugene</span>
+                        <span class="track-duration">2:26</span>
+                    </li>
+                    <li>
+                        <span class="track-name">John My Beloved</span>
+                        <span class="track-duration">5:04</span>
+                    </li>
+                    <li>
+                        <span class="track-name">No Shade in the Shadow of the Cross</span>
+                        <span class="track-duration">2:40</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Blue Bucket of Gold</span>
+                        <span class="track-duration">4:43</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">A devastatingly gorgeous, stripped-back acoustic album. Sufjan processes grief and his childhood in a way that will absolutely make you cry, but in the most cathartic way possible.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"A masterpiece of quiet devastation. It is arguably Sufjan's best work, turning intense personal tragedy into universal beauty."<span class="review-score">Rating: ★★★★★</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written & Produced By:</strong> Sufjan Stevens, Thomas Bartlett (Doveman)</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="folk sad pop">
+            <img alt="Chemtrails Cover" class="cover-image" src="albums/chemtrails.png" id="chemtrails">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Chemtrails Over The Country Club</h1>
+                    <h2 class="artist-name">Lana Del Rey</h2>
+                    <span class="release-date">Released: March 19, 2021</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">White Dress</span>
+                        <span class="track-duration">5:33</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Chemtrails Over The Country Club</span>
+                        <span class="track-duration">4:31</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Tulsa Jesus Freak</span>
+                        <span class="track-duration">3:35</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Let Me Love You Like A Woman</span>
+                        <span class="track-duration">3:21</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Wild at Heart</span>
+                        <span class="track-duration">4:06</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Dark But Just a Game</span>
+                        <span class="track-duration">3:55</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Not All Who Wander Are Lost</span>
+                        <span class="track-duration">4:07</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Yosemite</span>
+                        <span class="track-duration">5:04</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Breaking Up Slowly</span>
+                        <span class="track-duration">2:57</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Dance Till We Die</span>
+                        <span class="track-duration">4:03</span>
+                    </li>
+                    <li>
+                        <span class="track-name">For Free</span>
+                        <span class="track-duration">4:11</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">Pure acoustic nostalgia. Lana trades Hollywood glamour for Midwest road trips and quiet coffee shops, giving us a warm, folky, and super intimate daydream of a record.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"A breathtakingly beautiful, stripped-back reflection on life inside the bubble of fame."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Lana Del Rey, Jack Antonoff<br><strong>Produced By:</strong> Jack Antonoff</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="sad pop folk">
+            <img  alt="Folklore Cover" class="cover-image" src="albums/folklore.png" id="folklore">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Folklore</h1>
+                    <h2 class="artist-name">Taylor Swift</h2>
+                    <span class="release-date">Released: July 24, 2020</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">the 1</span>
+                        <span class="track-duration">3:30</span>
+                    </li>
+                    <li>
+                        <span class="track-name">cardigan</span>
+                        <span class="track-duration">3:59</span>
+                    </li>
+                    <li>
+                        <span class="track-name">the last great american dynasty</span>
+                        <span class="track-duration">3:51</span>
+                    </li>
+                    <li>
+                        <span class="track-name">exile (feat. Bon Iver)</span>
+                        <span class="track-duration">4:45</span>
+                    </li>
+                    <li>
+                        <span class="track-name">my tears ricochet</span>
+                        <span class="track-duration">4:15</span>
+                    </li>
+                    <li>
+                        <span class="track-name">mirrorball</span>
+                        <span class="track-duration">3:29</span>
+                    </li>
+                    <li>
+                        <span class="track-name">seven</span>
+                        <span class="track-duration">3:28</span>
+                    </li>
+                    <li>
+                        <span class="track-name">august</span>
+                        <span class="track-duration">4:21</span>
+                    </li>
+                    <li>
+                        <span class="track-name">this is me trying</span>
+                        <span class="track-duration">3:15</span>
+                    </li>
+                    <li>
+                        <span class="track-name">illicit affairs</span>
+                        <span class="track-duration">3:10</span>
+                    </li>
+                    <li>
+                        <span class="track-name">invisible string</span>
+                        <span class="track-duration">4:12</span>
+                    </li>
+                    <li>
+                        <span class="track-name">mad woman</span>
+                        <span class="track-duration">3:57</span>
+                    </li>
+                    <li>
+                        <span class="track-name">epiphany</span>
+                        <span class="track-duration">4:49</span>
+                    </li>
+                    <li>
+                        <span class="track-name">betty</span>
+                        <span class="track-duration">4:54</span>
+                    </li>
+                    <li>
+                        <span class="track-name">peace</span>
+                        <span class="track-duration">3:53</span>
+                    </li>
+                    <li>
+                        <span class="track-name">hoax</span>
+                        <span class="track-duration">3:40</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">Taylor’s ultimate indie-folk pivot. It’s a cabin-in-the-woods record full of fictional love triangles, melancholic storytelling, and absolutely perfect rainy-day vibes.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"Released as a surprise during the pandemic, this album defined the "cottagecore" era. Its indie-folk storytelling and piano-driven melodies shifted Swift’s relationship with her listeners from pop-star worship to fireside narrator."<span class="review-score">Rating: ★★★★★</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Taylor Swift, Aaron Dessner, Jack Antonoff, William Bowery (Joe Alwyn), Justin Vernon<br><strong>Produced By:</strong> Aaron Dessner, Jack Antonoff, Taylor Swift</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="folk sad">
+            <img class="cover-image" src="albums/javelin.png" id="javelin">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Javelin</h1>
+                    <h2 class="artist-name">Sufjan Stevens</h2>
+                    <span class="release-date">Released: October 06, 2023</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Goodbye Evergreen</span>
+                        <span class="track-duration">3:35</span>
+                    </li>
+                    <li>
+                        <span class="track-name">A Running Start</span>
+                        <span class="track-duration">4:21</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Will Anybody Ever Love Me?</span>
+                        <span class="track-duration">4:09</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Everything That Rises</span>
+                        <span class="track-duration">4:59</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Genuflecting Ghost</span>
+                        <span class="track-duration">3:32</span>
+                    </li>
+                    <li>
+                        <span class="track-name">My Red Little Fox</span>
+                        <span class="track-duration">3:42</span>
+                    </li>
+                    <li>
+                        <span class="track-name">So You Are Tired</span>
+                        <span class="track-duration">4:49</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Javelin (To Have and to Hold)</span>
+                        <span class="track-duration">1:52</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Shit Talk</span>
+                        <span class="track-duration">8:31</span>
+                    </li>
+                    <li>
+                        <span class="track-name">There's a World</span>
+                        <span class="track-duration">2:29</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">A beautiful, emotional return to Sufjan's classic lush folk-pop sound. It’s a heartbreaking tribute to love and loss, wrapped in sweeping choirs, acoustic guitars, and raw honesty.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"Javelin feels like a bridge between Sufjan’s grand orchestral past and his intimate folk present. It’s lush, choral, and deeply spiritual, offering a sense of communal healing that makes the listener feel less alone in their struggles."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Sufjan Stevens<br><strong>Produced By:</strong> Sufjan Stevens, Thomas Bartlett (Doveman)</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="rock pop">
+            <img alt="Krystal Cover" class="cover-image" src="albums/krystal.png" id="krystal">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Krystal</h1>
+                    <h2 class="artist-name">Matt Maltese</h2>
+                    <span class="release-date">Released: November 08, 2019</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Rom-Com Gone Wrong</span>
+                        <span class="track-duration">3:19</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Tall Buildings</span>
+                        <span class="track-duration">3:33</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Tokyo</span>
+                        <span class="track-duration">2:55</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Wish You'd Ask Me</span>
+                        <span class="track-duration">2:59</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Jupiter</span>
+                        <span class="track-duration">2:40</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Intolewd</span>
+                        <span class="track-duration">1:36</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Krystal</span>
+                        <span class="track-duration">3:23</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Curl Up & Die</span>
+                        <span class="track-duration">3:05</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Human Remains</span>
+                        <span class="track-duration">3:16</span>
+                    </li>
+                    <li>
+                        <span class="track-name">When You Wash Your Hair</span>
+                        <span class="track-duration">2:54</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">A dramatic, retro-sounding breakup album. Matt leans heavy into his signature crooner style here, giving us witty, self-deprecating lyrics over cinematic, late-night bedroom pop.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"A lo-fi, "bedroom-ballad" gem. It’s quirky, witty, and perfectly captures the awkwardness of a breakup. The musicality is charmingly unpolished, making Matt feel like your most relatable, slightly-too-sad friend."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Matt Maltese<br><strong>Produced By:</strong> Matt Maltese, Vegyn, Alex Burey</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="sad pop">
+            <img  alt="Good Morning Cover" class="cover-image" src="albums/matthewmaltese.png" id="goodmorning">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Good Morning It's Now Tomorrow</h1>
+                    <h2 class="artist-name">Matt Maltese</h2>
+                    <span class="release-date">Released: October 08, 2021</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Good Morning</span>
+                        <span class="track-duration">2:33</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Shoe</span>
+                        <span class="track-duration">3:24</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Everyone Adores You (at least I do)</span>
+                        <span class="track-duration">3:05</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Lobster</span>
+                        <span class="track-duration">3:20</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Outrun the Bear</span>
+                        <span class="track-duration">2:49</span>
+                    </li>
+                    <li>
+                        <span class="track-name">1000 Tears Deep</span>
+                        <span class="track-duration">3:07</span>
+                    </li>
+                    <li>
+                        <span class="track-name">We Need to Talk</span>
+                        <span class="track-duration">2:56</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Mystery</span>
+                        <span class="track-duration">3:18</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Krakow</span>
+                        <span class="track-duration">2:48</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Salt Water</span>
+                        <span class="track-duration">2:55</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Rat Race</span>
+                        <span class="track-duration">2:59</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Looking</span>
+                        <span class="track-duration">2:58</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Oldest Trick in the Book</span>
+                        <span class="track-duration">3:04</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">A cozy, slightly pessimistic but ultimately hopeful pop record. It feels like a warm hug during the end of the world, packed with his usual romantic and clever charm.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"More polished and optimistic than his previous work, this album embraces 60s-inspired "chamber pop." It’s an album about finding silver linings, wrapped in lush piano arrangements and romantic crooning."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Matt Maltese<br><strong>Produced By:</strong> Matt Maltese, Tom Carmichael, Alex Burey</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="sad pop">
+            <img alt="NFR Cover" class="cover-image" src="albums/nfr.png" id="nfr">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Norman Fucking Rockwell</h1>
+                    <h2 class="artist-name">Lana Del Rey</h2>
+                    <span class="release-date">Released: August 30, 2019</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Norman fucking Rockwell</span>
+                        <span class="track-duration">4:08</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Mariners Apartment Complex</span>
+                        <span class="track-duration">4:06</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Venice Bitch</span>
+                        <span class="track-duration">9:38</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Fuck it I love you</span>
+                        <span class="track-duration">3:38</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Doin' Time</span>
+                        <span class="track-duration">3:22</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Love song</span>
+                        <span class="track-duration">3:49</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Cinnamon Girl</span>
+                        <span class="track-duration">5:00</span>
+                    </li>
+                    <li>
+                        <span class="track-name">How to disappear</span>
+                        <span class="track-duration">3:48</span>
+                    </li>
+                    <li>
+                        <span class="track-name">California</span>
+                        <span class="track-duration">5:05</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The Next Best American Record</span>
+                        <span class="track-duration">5:49</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The greatest</span>
+                        <span class="track-duration">5:00</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Bartender</span>
+                        <span class="track-duration">4:23</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Happiness is a butterfly</span>
+                        <span class="track-duration">4:32</span>
+                    </li>
+                    <li>
+                        <span class="track-name">hope is a dangerous thing for a woman like me to have - but I have it</span>
+                        <span class="track-duration">5:24</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">A modern masterpiece of California pop. It's cinematic, cynical, and romantic all at once, capturing the fading American dream with some of the best poetry Lana has ever written.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"Often cited as her magnum opus, this is a psychedelic-rock and piano-ballad journey through the "American Dream." The sprawling 10-minute tracks and biting lyrics create a deep, immersive bond with the listener."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Lana Del Rey, Jack Antonoff, Rick Nowels<br><strong>Produced By:</strong> Lana Del Rey, Jack Antonoff</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="rock pop">
+            <img alt="Parachutes Cover" class="cover-image" src="albums/parachute.png" id="parachutes">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Parachutes</h1>
+                    <h2 class="artist-name">Coldplay</h2>
+                    <span class="release-date">Released: July 10, 2000</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Don't Panic</span>
+                        <span class="track-duration">2:17</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Shiver</span>
+                        <span class="track-duration">5:00</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Spies</span>
+                        <span class="track-duration">5:18</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Sparks</span>
+                        <span class="track-duration">3:47</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Yellow</span>
+                        <span class="track-duration">4:29</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Troube</span>
+                        <span class="track-duration">4:30</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Parachutes</span>
+                        <span class="track-duration">0:46</span>
+                    </li>
+                    <li>
+                        <span class="track-name">High Speed</span>
+                        <span class="track-duration">4:14</span>
+                    </li>
+                    <li>
+                        <span class="track-name">We Never Change</span>
+                        <span class="track-duration">4:09</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Everything's Not Lost</span>
+                        <span class="track-duration">7:15</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">The ultimate early-2000s comfort album. It's a gentle, acoustic-driven alt-rock debut that feels exactly like looking at the stars on a quiet, chilly night.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"Before the neon lights and stadiums, Coldplay excelled at warm, acoustic-driven "post-Britpop." It’s a cozy, comforting hug of an album that feels like a rainy Sunday afternoon."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Guy Berryman, Jonny Buckland, Will Champion, Chris Martin<br><strong>Produced By:</strong> Ken Nelson, Coldplay</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="rock">
+            <img alt="The Bends Cover" class="cover-image" src="albums/radiohad.png" id="thebends">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">The Bends</h1>
+                    <h2 class="artist-name">Radiohead</h2>
+                    <span class="release-date">Released: March 13, 1995</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Planet Telex</span>
+                        <span class="track-duration">4:19</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The Bends</span>
+                        <span class="track-duration">4:06</span>
+                    </li>
+                    <li>
+                        <span class="track-name">High and Dry</span>
+                        <span class="track-duration">4:17</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Fake Plastic Trees</span>
+                        <span class="track-duration">4:50</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Bones</span>
+                        <span class="track-duration">3:09</span>
+                    </li>
+                    <li>
+                        <span class="track-name"> (Nice Dream)</span>
+                        <span class="track-duration">3:53</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Just</span>
+                        <span class="track-duration">3:54</span>
+                    </li>
+                    <li>
+                        <span class="track-name">My Iron Lung</span>
+                        <span class="track-duration">4:36</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Bullet Proof ... I Wish I Was</span>
+                        <span class="track-duration">3:28</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Black Star</span>
+                        <span class="track-duration">4:07</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Sulk</span>
+                        <span class="track-duration">3:42</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Street Spirit (Fade Out)</span>
+                        <span class="track-duration">4:12</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">The album where Radiohead really figured out who they were. It’s packed with angsty, guitar-heavy alt-rock anthems and emotional ballads that still punch you right in the gut today.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"A landmark in alternative rock. It balances soaring guitar anthems with Thom Yorke’s vulnerable, alien-like vocals. It’s the sound of a band finding their soul, and it invites the listener into that transformation."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Thom Yorke, Jonny Greenwood, Colin Greenwood, Ed O'Brien, Philip Selway<br><strong>Produced By:</strong> John Leckie</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="rock pop">
+            <img alt="Rumours Cover" class="cover-image" src="albums/rumours.png" id="rumours">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">Rumours</h1>
+                    <h2 class="artist-name">Fleetwood Mac</h2>
+                    <span class="release-date">Released: February 4, 1977</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Second Hand News</span>
+                        <span class="track-duration">2:43</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Dreams</span>
+                        <span class="track-duration">4:14</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Never Going Back Again</span>
+                        <span class="track-duration">2:02</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Don't Stop</span>
+                        <span class="track-duration">3:11</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Go Your Own Way</span>
+                        <span class="track-duration">3:38</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Songbird</span>
+                        <span class="track-duration">3:20</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The Chain</span>
+                        <span class="track-duration">4:28</span>
+                    </li>
+                    <li>
+                        <span class="track-name">You Make Loving Fun</span>
+                        <span class="track-duration">3:31</span>
+                    </li>
+                    <li>
+                        <span class="track-name">I Don't Want to Know</span>
+                        <span class="track-duration">3:11</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Oh Daddy</span>
+                        <span class="track-duration">3:54</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Gold Dust Woman</span>
+                        <span class="track-duration">4:51</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">The greatest breakup album ever made, mostly because the band members were actively breaking up with each other while recording it. It’s pure 70s rock perfection with zero skips.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"The ultimate "soap opera" record. Despite the band members literally breaking up during recording, the musicality is flawlessly tight pop-rock. The raw emotion in the lyrics makes every listener feel like a fly on the wall of their drama."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Lindsey Buckingham, Stevie Nicks, Christine McVie, Mick Fleetwood, John McVie<br><strong>Produced By:</strong> Fleetwood Mac, Ken Caillat, Richard Dashut</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="rock pop">
+            <img alt="The Queen Is Dead Cover" class="cover-image" src="albums/thesmiths.png" id="thesmiths">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">The Queen Is Dead</h1>
+                    <h2 class="artist-name">The Smiths</h2>
+                    <span class="release-date">Released: June 16, 1986</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">The Queen Is Dead</span>
+                        <span class="track-duration">6:24</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Frankly, Mr. Shankly</span>
+                        <span class="track-duration">2:17</span>
+                    </li>
+                    <li>
+                        <span class="track-name">I Know It's Over</span>
+                        <span class="track-duration">5:47</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Never Had No One Ever</span>
+                        <span class="track-duration">3:36</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Cemetry Gates</span>
+                        <span class="track-duration">2:38</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Bigmouth Strikes Again</span>
+                        <span class="track-duration">3:12</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The Boy with the Thorn in His Side</span>
+                        <span class="track-duration">3:15</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Vicar in a Tutu</span>
+                        <span class="track-duration">2:22</span>
+                    </li>
+                    <li>
+                        <span class="track-name">There Is a Light That Never Goes Out</span>
+                        <span class="track-duration">4:02</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Some Girls Are Bigger Than Others</span>
+                        <span class="track-duration">3:14</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">Peak 80s jangle-pop with a massive dose of British sarcasm. It’s dramatic, deeply witty, and perfectly captures the feeling of dramatic, melancholic youth.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"Jangle-pop at its finest. Morrissey’s dramatic, witty lyrics paired with Johnny Marr’s intricate guitar work created a "tribe" for the misunderstood and the lonely. It is both cynical and incredibly beautiful."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Morrissey (lyrics), Johnny Marr (music)<br><strong>Produced By:</strong> Morrissey, Johnny Marr</p>
+            </div>
+        </div>
+
+        <div class="album-full-card" data-vibe="rock">
+            <img alt="The Dark Side Of The Moon Cover" class="cover-image" src="albums/pinkfloyd.png" id="pinkfloyd">
+            <div class="album-content">
+                <div class="album-header-info">
+                    <h1 class="album-title">The Dark Side of the Moon</h1>
+                    <h2 class="artist-name">Pink Floyd</h2>
+                    <span class="release-date">Released: march 01, 1973</span>
+                </div>
+                <h3 class="section-heading">Tracklist</h3>
+                <ol class="tracklist">
+                    <li>
+                        <span class="track-name">Speak to Me</span>
+                        <span class="track-duration">1:08</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Breathe (In the Air)</span>
+                        <span class="track-duration">2:43</span>
+                    </li>
+                    <li>
+                        <span class="track-name">On the Run</span>
+                        <span class="track-duration">3:36</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Time</span>
+                        <span class="track-duration">6:53</span>
+                    </li>
+                    <li>
+                        <span class="track-name">The Great Gig in the Sky</span>
+                        <span class="track-duration">4:43</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Money</span>
+                        <span class="track-duration">6:22</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Us and Them</span>
+                        <span class="track-duration">7:51</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Any Colour You Like</span>
+                        <span class="track-duration">3:25</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Brain Damage</span>
+                        <span class="track-duration">3:48</span>
+                    </li>
+                    <li>
+                        <span class="track-name">Eclipse</span>
+                        <span class="track-duration">2:03</span>
+                    </li>
+                </ol>
+                <h3 class="section-heading">About the Album</h3>
+                <p class="album-text-block">A trippy, conceptual masterpiece about life, time, money, and madness. It's an absolute sonic experience that demands to be listened to front-to-back with a good pair of headphones.</p>
+                <h3 class="section-heading">Ratings & Reviews</h3>
+                <div class="review-box">"A psychedelic masterpiece that transcends genre. Using experimental sound effects and philosophical themes (time, death, money), it offers a near-religious experience for the listener. It’s meant to be heard as one continuous journey."<span class="review-score">Rating: ★★★★☆</span></div>
+                <h3 class="section-heading">Credits</h3>
+                <p class="credits"><strong>Written By:</strong> Roger Waters, David Gilmour, Richard Wright, Nick Mason<br><strong>Produced By:</strong> Pink FLoyd</p>
+            </div>
+        </div>
+
+    </div>
+    <section class="content-section" id="about">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">About Us</h2>
+        <div class="about">
+            <h1 style="font-size: 2.5rem; margin: 0 0 15px 0; color: #fff;">Welcome to The Rabbit Hole</h1>
+            <p style="line-height: 1.6; color: #aaa; font-weight: 100; font-size: 12px;">
+                Music isn't just background noise; it’s the architecture of our memories. <strong>Music Mystery</strong> is a curated digital crate-digging experience designed for those who listen deeply. We built this space to bridge the gap between the electric pulse of alternative pop and the quiet introspection of indie folk.
+                <br><br>
+                But this isn't just about our favorite tracks—it’s about yours. Music Mystery is a collaborative canvas. We invite you to create your own profile, curate your ultimate late-night drive playlists, and spotlight the artists that shape your world. Don't just explore our rabbit hole—build your own. Sign up and start curating your sonic identity today.
+                <br><br id="contact">
+                Contact Info
+                <br>
+                email: markpalmared1989@gmail.com
+                <br>
+                Phone Number: 0946-111-3645
+                <br>
+                Instagram: @markpalms
+            </p>
+            <div class="cta-container">
+                <a href="account.html" class="cta-button" style="margin-bottom: 20px;">Create Your Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="homepage.html">Home</a>
+                <a href="albums.html">Albums</a>
+                <a href="artists.html">Artists</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Artist Socials</h3>
+                <a href="https://instagram.com/taylorswift" target="_blank">Taylor Swift</a>
+                <a href="https://instagram.com/billieeilish" target="_blank">Billie Eilish</a>
+                <a href="https://instagram.com/matthewmaltese" target="_blank">Matt Maltese</a>
+                <a href="artists.html">View All Artists</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>My Account</h3>
+                <a href="#">Create Profile</a>
+                <a href="#">My Playlists</a>
+                <a href="#">Saved Albums</a>
+                <a href="#">Settings</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>About Me</h3>
+                <a href="https://instagram.com/markpalms">Mark Palma</a>
+                <a href="#about">The Project Info</a>
+                <a href="https://linkedin.com/in/mark-palma-6723403aa">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Mark Palma. For Educational Purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Music Player Toggle
+        function toggleMusic() {
+            const player = document.getElementById("music-container");
+            if (player) {
+                player.classList.toggle("hidden");
+            }
+        }
+
+        // Mobile Nav Toggle
+        function toggleNav() {
+            const dock = document.getElementById('glass-dock');
+            const trigger = document.getElementById('nav-trigger');
+            
+            if(dock.classList.contains('hidden')) {
+                dock.classList.remove('hidden');
+                trigger.classList.remove('visible-trigger');
+            } else {
+                dock.classList.add('hidden');
+                trigger.classList.add('visible-trigger');
+            }
+        }
+    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

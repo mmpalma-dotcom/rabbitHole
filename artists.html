@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Artists</title>
+    
+    <link rel="icon" type="image/png" href="pictures/header.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+                * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* Update the body to allow vertical scrolling since you have more content now */
+        body {
+            min-height: 100vh;
+            height: auto; 
+            display: flex;
+            flex-direction: column;
+        }
+        .artist-label {
+            font-size: clamp(24px, 6vw, 38px);
+            color: #6c9e6e;
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.308);
+        }
+
+        /* Change from Flex to Grid for equal column sizes */
+       .container {
+            padding: 50px;
+            display: grid;
+            /* This line is the key: */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .album-grid {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border-top-left-radius: 0px;
+        }
+
+        .album-art {
+            width: 100%;       /* Takes full width of the container */
+            height: auto;      /* Maintains aspect ratio */
+            aspect-ratio: 1/1; /* Keeps it a perfect square */
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .artist-name {
+            font-size: 28px;
+            margin: 10px;
+        }
+
+        .genre {
+            font-size: 14px;
+            color: #6c9e6e;
+            margin-top: 10px;
+        }
+        .introduction {
+            font-size: 12px;
+            color: #ffffffcc;
+            margin-top: 10px;
+        }
+
+         /* Add some spacing at the bottom of the page to prevent content from being cut off */
+        
+        footer {
+            padding: 10px 8%;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: #6c9e6e;
+            border-top: 1px solid rgba(255, 255, 255, 0.308);
+        }
+    </style>
+</head>
+<body onload="activateVibe()">
+
+   <div class="magnetic-wrap" id="nav-trigger">
+    <div class="menu-btn" onclick="toggleNav()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<nav id="glass-dock">
+    <div class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="albums.html">Albums</a>
+        <a href="artists.html">Artist</a>
+        <a href="#about">About</a>
+        <div class="close-dock" onclick="toggleNav()">&times;</div>
+    </div>
+</nav>
+
+    <button id="backToTop" title="Go to top">
+    <img src="icons/up.png" alt="Top" class="top-icon">
+    </button>
+
+    <div class="artist-label"><h1 
+            style=" 
+            font-size: clamp(24px, 6vw, 38px);
+            color: #6c9e6e;
+            text-align: center;">
+            Featured Artists
+            </h1>
+
+    <p style="color: #aaa;
+            font-size: clamp(8px, 6vw, 16px);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.0;
+            font-weight: 100;
+            text-align: left;
+            margin-top: 20px;">
+        The artists we currently have on repeat. Check out our hand-picked favorites, rising stars, and the absolute must-listens of the moment. We spend way too much time hunting down good music, so we decided to put all our best finds right here in one place. Take a scroll, fall down the rabbit hole, and find your next musical obsession before everyone else does.</p>
+    </div>
+    <section class="container">
+        <div class="album-grid">
+        <h1 class="artist-name">Matt Maltese</h1>
+            <div class="album-item">
+                <img src="pictures/matt-profile.jpg" class="album-art" alt="gmint">
+            </div>
+
+        <div class="genre">Indie Pop | Pop alternative | Folk</div>
+        <p class="introduction">
+            "I listen to Frank Ocean when I need to pretend I’m in a coming-of-age indie movie."
+        </p>
+        </div>
+        <div class="album-grid">
+        <h1 class="artist-name">Taylor Swift</h1>
+            <div class="album-item">
+                <img src="pictures/tswift.jpg" class="album-art" alt="gmint">
+            </div>
+
+        <div class="genre">Pop | Country | Alternative</div>
+        <p class="introduction">
+            "I listen to Frank Ocean when I need to pretend I’m in a coming-of-age indie movie."
+        </p>
+        </div>
+        <div class="album-grid">
+        <h1 class="artist-name">Billie Eilish</h1>
+            <div class="album-item">
+                <img src="pictures/beillish.jpg" class="album-art" alt="gmint">
+            </div>
+
+        <div class="genre">Indie Pop | Pop alternative | Folk</div>
+        <p class="introduction">
+            "I listen to Frank Ocean when I need to pretend I’m in a coming-of-age indie movie."
+        </p>
+        </div>
+        <div class="album-grid">
+        <h1 class="artist-name">Sufjan Stevens</h1>
+            <div class="album-item">
+                <img src="pictures/sufjan.jpg" class="album-art" alt="gmint">
+            </div>
+
+        <div class="genre">Indie Pop | Pop alternative | Folk</div>
+        <p class="introduction">
+            "I listen to Frank Ocean when I need to pretend I’m in a coming-of-age indie movie."
+        </p>
+        </div>
+        <div class="album-grid">
+        <h1 class="artist-name">Lana Del Ray</h1>
+            <div class="album-item">
+                <img src="pictures/lana.jpg" class="album-art" alt="gmint">
+            </div>
+
+        <div class="genre">Indie Pop | Pop alternative | Folk</div>
+        <p class="introduction">
+            "I listen to Frank Ocean when I need to pretend I’m in a coming-of-age indie movie."
+        </p>
+        </div>
+        <div class="album-grid">
+        <h1 class="artist-name">Radiohead</h1>
+            <div class="album-item">
+                <img src="pictures/radio.jpg" class="album-art" alt="gmint">
+            </div>
+
+        <div class="genre">Indie Pop | Pop alternative | Folk</div>
+        <p class="introduction">
+            "I listen to Frank Ocean when I need to pretend I’m in a coming-of-age indie movie."
+        </p>
+        </div>
+
+    </section>
+
+     <section class="content-section" id="about">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">About Us</h2>
+        <div class="about">
+            <h1 style="font-size: 2.5rem; margin: 0 0 15px 0; color: #fff;">Welcome to The Rabbit Hole</h1>
+            <p style="line-height: 1.6; color: #aaa; font-weight: 100; font-size: 12px;">
+                Music isn't just background noise; it’s the architecture of our memories. <strong>Music Mystery</strong> is a curated digital crate-digging experience designed for those who listen deeply. We built this space to bridge the gap between the electric pulse of alternative pop and the quiet introspection of indie folk.
+                <br><br>
+                But this isn't just about our favorite tracks—it’s about yours. Music Mystery is a collaborative canvas. We invite you to create your own profile, curate your ultimate late-night drive playlists, and spotlight the artists that shape your world. Don't just explore our rabbit hole—build your own. Sign up and start curating your sonic identity today.
+                <br><br id="contact">
+                Contact Info
+                <br>
+                email: markpalmared1989@gmail.com
+                <br>
+                Phone Number: 0946-111-3645
+                <br>
+                Instagram: @markpalms
+            </p>
+            <div class="cta-container">
+                <a href="account.html" class="cta-button" style="margin-bottom: 20px;">Create Your Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="homepage.html">Home</a>
+                <a href="albums.html">Albums</a>
+                <a href="artists.html">Artists</a>
+                <a href="#about" onclick="toggleNav()">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Artist Socials</h3>
+                <a href="https://instagram.com/taylorswift" target="_blank">Taylor Swift</a>
+                <a href="https://instagram.com/billieeilish" target="_blank">Billie Eilish</a>
+                <a href="https://instagram.com/matthewmaltese" target="_blank">Matt Maltese</a>
+                <a href="artists.html">View All Artists ❯</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>My Account</h3>
+                <a href="#">Create Profile</a>
+                <a href="#">My Playlists</a>
+                <a href="#">Saved Albums</a>
+                <a href="#">Settings</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>About Me</h3>
+                <a href="https://instagram.com/markpalms">Mark Palma</a>
+                <a href="#about">The Project Info</a>
+                <a href="https://linkedin.com/in/mark-palma-6723403aa">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Mark Palma. For Educational Purposes.</p>
+        </div>
+    </footer>
+
+</div>
+
+    
+<script src="script.js"></script>   
+</body>
+
+</html>

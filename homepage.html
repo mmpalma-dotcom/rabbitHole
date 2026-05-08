@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Mystery</title>
+    <link rel="icon" type="image/png" href="pictures/header.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body onload="activateVibe(); document.body.classList.add('fade-in');">
+
+    <div class="magnetic-wrap" id="nav-trigger">
+        <div class="menu-btn" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <nav id="glass-dock">
+        <div class="nav-links">
+            <a href="homepage.html">Home</a>
+            <a href="albums.html">Albums</a>
+            <a href="artists.html">Artist</a>
+            <a href="#about" onclick="toggleNav()">About</a>
+            <div class="close-dock" onclick="toggleNav()">×</div>
+        </div>
+    </nav>
+
+    <button id="backToTop" title="Go to top">
+    <img src="icons/up.png" alt="Top" class="top-icon">
+    </button>
+
+    <div class="hero-split">
+        
+        <div class="description">
+            <header class="hero">
+                <div class="glass-card">
+                    <span class="tag" style="margin: 0px;">Welcome to</span>
+                    <h1 style="font-size: 3.5rem; margin: 10px 0; color: var(--green, #6c9e6e);">The Rabbit Hole</h1>
+                    <p style="line-height: 1.2; color: #aaa; font-weight: 100;">
+                    Sounds that shape the vision. This collection bridges the gap between energy synth wave and the quiet, introspective folk of a late-night drive. Explore the tracks of texture and tones that fuel the grind and the melodies that offer a place to land.
+                    <br><br>
+                    Whether you're here to discover your next favorite album, dive into the stories behind the music, or just vibe with us, there's a place for you in this rabbit hole.
+                    <br><br>
+                    <em style="color: #6c9e6e;">Create your own Profile with the Rabbit App. Coming Soon!</em>
+                    <br><br>
+                    Learn more about your favorite albums and artists below.  
+                    </p>
+                </div>
+            </header>
+        </div>
+
+        <div class="album-slideshow">
+            <div class="slideshow-track" id="slideshowTrack">
+                <img src="albums/matthewmaltese.png" alt="Fave Album 1">
+                <img src="albums/radiohad.png" alt="Fave Album 2">
+                <img src="albums/billie.png" alt="Fave Album 3">
+            </div>
+            
+            <button class="slide-btn prev" onclick="moveSlide(-1)">❮</button>
+            <button class="slide-btn next" onclick="moveSlide(1)">❯</button>
+
+            <div class="slideshow-overlay">
+                <span>Featured Albums</span>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="content-section">
+        
+        <div class="search-container">
+            <input type="text" id="liveSearch" placeholder="Search artists, genres, or albums..." autocomplete="off">
+            
+            <div id="searchWrapper">
+                <div id="searchResults"></div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="text-align: center; color: #d1ffd4">Favorite Albums</h2>
+        <div class="carousel-wrapper">
+            
+            <div class="carousel-item album-item">
+                <a href="albums.html#hmhas">
+                    <img src="albums/billie.png" class="album-art" alt="Hit Me Hard and Soft">
+                    <h3><span>Hit Me Hard and Soft</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Billie Eilish</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#carrieandlowell">
+                    <img src="albums/carrieandlowell.png" class="album-art" alt="Carrie & Lowell">
+                    <h3><span>Carrie & Lowell</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Sufjan Stevens</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#chemtrails">
+                    <img src="albums/chemtrails.png" class="album-art" alt="Chemtrails Over The Country Club">
+                    <h3><span>Chemtrails Over The Country Club</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Lana Del Rey</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#folklore">
+                    <img src="albums/folklore.png" class="album-art" alt="folklore">
+                    <h3><span>Folklore</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Taylor Swift</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#javelin">
+                    <img src="albums/javelin.png" class="album-art" alt="Javelin">
+                    <h3><span>Javelin</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Sufjan Stevens</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#krystal">
+                    <img src="albums/krystal.png" class="album-art" alt="Krystal">
+                    <h3><span>Krystal</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Matt Maltese</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#goodmorning">
+                    <img src="albums/matthewmaltese.png" class="album-art" alt="Good Morning, It's Now Tomorrow">
+                    <h3><span>Good Morning, It's Now Tomorrow</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Matt Maltese</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#nfr">
+                    <img src="albums/nfr.png" class="album-art" alt="Norman Fucking Rockwell!">
+                    <h3><span>Norman Fucking Rockwell!</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Lana Del Rey</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#parachutes">
+                    <img src="albums/parachute.png" class="album-art" alt="Parachutes">
+                    <h3><span>Parachutes</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Coldplay</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html">
+                    <img src="albums/radiohad.png" class="album-art" alt="The Bends">
+                    <h3><span>The Bends</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Radiohead</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#rumours">
+                    <img src="albums/rumours.png" class="album-art" alt="Rumours">
+                    <h3><span>Rumours</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Fleetwood Mac</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#thesmiths">
+                    <img src="albums/thesmiths.png" class="album-art" alt="The Queen is Dead">
+                    <h3><span>The Queen is Dead</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">The Smiths</span>
+                </a>
+            </div>
+
+            <div class="carousel-item album-item">
+                <a href="albums.html#pinkfloyd">
+                    <img src="albums/pinkfloyd.png" class="album-art" alt="The Dark Side of the Moon">
+                    <h3><span>The Dark Side of the Moon</span></h3>
+                    <span class="artist" style="color: #d1ffd4; font-size: 15px;">Pink Floyd</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+<div class="top-albums-container">
+    <div class="album-card" style="
+    backdrop-filter: blur(20px); 
+    background-color: #aaaaaa38; 
+    padding: 20px;
+    border-radius: 20px;
+    border-top-left-radius: 0px;
+    margin: 10px auto;
+    border: 2px solid rgba(255, 255, 255, 0.1);">
+    
+    <h2 style="text-align: center; font-size: clamp(1.15rem, 3vw, 20px); margin-bottom: 10px;">Classic Pick</h2>
+    
+    <img style="width: 100%; max-width: 300px; display: block; margin: 30px auto;" 
+     src="albums/rumours.png" 
+     class="album-art" 
+     alt="Rumours">    
+    
+    <h3 class="album-title" style="text-align: center; color: #6c9e6e;">RUMOURS</h3>
+    
+    <button class="view-tracks-btn">View Tracks</button>
+    
+    <div class="tracklist-content" style="display: none;">
+        <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">Tracklist</p>
+        <ul>
+            <li>Second Hand News</li>
+            <li>Dreams</li>
+            <li>Never Going Back Again</li>
+            <li>Don't Stop</li>
+            <li>Go Your Own Way</li>
+            <li>Songbird</li>
+            <li>The Chain</li>
+            <li>You Make Loving Fun</li>
+            <li>I Don't Want to Know</li>
+            <li>Oh Daddy</li>
+            <li>Gold Dust Woman</li>
+        </ul>
+    </div>
+</div>
+
+    <div class="album-card" style="
+    backdrop-filter: blur(20px); 
+    background-color: #aaaaaa38; 
+    padding: 20px;
+    border-radius: 20px;
+    border-top-left-radius: 0px;
+    margin: 10px auto;
+    border: 2px solid rgba(255, 255, 255, 0.1);"><h2 style="text-align: center; font-size: clamp(1.15px, 3vw, 20px); margin-bottom: 10px; ">Top Album of the Week</h2>
+    <img style="width: 100%; max-width: 300px; display: block; margin: 30px auto;" 
+     src="albums/billie.png" 
+     class="album-art" 
+     alt="Hit Me Hard and Soft">    <h3 class="album-title" style="text-align: center; color: #6c9e6e;">HIT ME HARD AND SOFT</h3>
+    <button class="view-tracks-btn">View Tracks</button>
+    
+    <div class="tracklist-content" style="display: none;">
+        
+        <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">Tracklist</p>
+        <ul>
+            <li>SKINNY</li>
+        <li>LUNCH</li>
+        <li>CHIHIRO</li>
+        <li>BIRDS OF A FEATHER</li>
+        <li>WILDFLOWER</li>
+        <li>THE GREATEST</li>
+        <li>L’AMOUR DE MA VIE</li>
+        <li>THE DINER</li>
+        <li>BITTERSUITE</li>
+        <li>BLUE</li>
+        </ul>
+        </div>
+    </div>
+
+    <div class="album-card" style="
+    backdrop-filter: blur(20px); 
+    background-color: #aaaaaa38; 
+    padding: 20px;
+    border-radius: 20px;
+    border-top-left-radius: 0px;
+    margin: 10px auto;
+    border: 2px solid rgba(255, 255, 255, 0.1);">
+    
+    <h2 style="text-align: center; font-size: clamp(1.15rem, 3vw, 20px); margin-bottom: 10px;">Top Album of the Week</h2>
+    
+    <img style="width: 100%; max-width: 300px; display: block; margin: 30px auto;" 
+     src="albums/radiohad.png" 
+     class="album-art" 
+     alt="The Bends">    
+    
+    <h3 class="album-title" style="text-align: center; color: #6c9e6e;">THE BENDS</h3>
+    
+    <button class="view-tracks-btn">View Tracks</button>
+    
+    <div class="tracklist-content" style="display: none;">
+        <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">Tracklist</p>
+        <ul>
+            <li>Planet Telex</li>
+            <li>The Bends</li>
+            <li>High and Dry</li>
+            <li>Fake Plastic Trees</li>
+            <li>Bones</li>
+            <li>(Nice Dream)</li>
+            <li>Just</li>
+            <li>My Iron Lung</li>
+            <li>Bullet Proof ... I Wish I Was</li>
+            <li>Black Star</li>
+            <li>Sulk</li>
+            <li>Street Spirit (Fade Out)</li>
+        </ul>
+    </div>
+</div>
+</div>
+    <section class="content-section">
+        <h2 class="section-title" style="color: #d1ffd4; font-size: 24px; text-align: center; margin-bottom: 50px;">Featured Artists</h2>
+        <div class="artist-grid">
+            
+            <div class="artist-card">
+                <img src="pictures/matt-profile.jpg" class="album-art" alt="Matt Maltese">
+                <div class="genre">Indie Pop | Pop alternative | Folk</div>
+                <h1 class="artist-name">Matt Maltese</h1>
+                <p class="introduction">"Piano-driven indie pop with introspective lyrics, often about romance and indie life."</p>
+            </div>
+
+            <div class="artist-card">
+                <img src="pictures/tswift.jpg" class="album-art" alt="Taylor Swift">
+                <div class="genre">Pop | Country | Alternative Folk</div>
+                <h1 class="artist-name">Taylor Swift</h1>
+                <p class="introduction">"Mastermind of catchy pop anthems and devastatingly relatable heartbreak ballads."</p>
+            </div>
+
+            <div class="artist-card">
+                <img src="pictures/beillish.jpg" class="album-art" alt="Billie Eilish">
+                <div class="genre">Indie Pop | Pop alternative | Electropop</div>
+                <h1 class="artist-name">Billie Eilish</h1>
+                <p class="introduction">"Whisper-pop pioneer redefining the boundaries of alternative music with haunting melodies."</p>
+            </div>
+
+            <div class="artist-card">
+                <img src="pictures/sufjan.jpg" class="album-art" alt="Sufjan Stevens">
+                <div class="genre">Indie Pop | Pop alternative | Folk</div>
+                <h1 class="artist-name">Sufjan Stevens</h1>
+                <p class="introduction">"A maestro of indie folk, blending orchestral arrangements with deeply personal storytelling."</p>
+            </div>
+
+            <div class="artist-card">
+                <img src="pictures/lana.jpg" class="album-art" alt="Lana Del Rey">
+                <div class="genre">Indie Pop | Pop alternative | Alt Rock/Folk</div>
+                <h1 class="artist-name">Lana Del Rey</h1>
+                <p class="introduction">"Cinematic dream pop wrapped in vintage Americana and melancholic glamour."</p>
+            </div>
+
+            <div class="artist-card">
+                <img src="pictures/radio.jpg" class="album-art" alt="Radiohead">
+                <div class="genre">Indie Rock | Pop alternative | Alternative Rock</div>
+                <h1 class="artist-name">Radiohead</h1>
+                <p class="introduction">"Pioneers of experimental rock, pushing the limits of sound with electronic and alternative fusions."</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-section" id="about">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">About Us</h2>
+        <div class="about">
+            <h1 style="font-size: 2.5rem; margin: 0 0 15px 0; color: #fff;">Welcome to The Rabbit Hole</h1>
+            <p style="line-height: 1.6; color: #aaa; font-weight: 100; font-size: 12px;">
+                Music isn't just background noise; it’s the architecture of our memories. <strong>Music Mystery</strong> is a curated digital crate-digging experience designed for those who listen deeply. We built this space to bridge the gap between the electric pulse of alternative pop and the quiet introspection of indie folk.
+                <br><br>
+                But this isn't just about our favorite tracks—it’s about yours. Music Mystery is a collaborative canvas. We invite you to create your own profile, curate your ultimate late-night drive playlists, and spotlight the artists that shape your world. Don't just explore our rabbit hole—build your own. Sign up and start curating your sonic identity today.
+                <br><br id="contact">
+                Contact Info
+                <br>
+                email: markpalmared1989@gmail.com
+                <br>
+                Phone Number: 0946-111-3645
+                <br>
+                Instagram: @markpalms
+            </p>
+            <div class="cta-container">
+                <a href="account.html" class="cta-button" style="margin-bottom: 20px;">Create Your Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="homepage.html">Home</a>
+                <a href="albums.html">Albums</a>
+                <a href="artists.html">Artists</a>
+                <a href="#about" onclick="toggleNav()">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Artist Socials</h3>
+                <a href="https://instagram.com/taylorswift" target="_blank">Taylor Swift</a>
+                <a href="https://instagram.com/billieeilish" target="_blank">Billie Eilish</a>
+                <a href="https://instagram.com/matthewmaltese" target="_blank">Matt Maltese</a>
+                <a href="artists.html">View All Artists</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>My Account</h3>
+                <a href="#">Create Profile</a>
+                <a href="#">My Playlists</a>
+                <a href="#">Saved Albums</a>
+                <a href="#">Settings</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>About Me</h3>
+                <a href="https://instagram.com/markpalms">Mark Palma</a>
+                <a href="#about">The Project Info</a>
+                <a href="https://linkedin.com/in/mark-palma-6723403aa">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Mark Palma. For Educational Purposes.</p>
+        </div>
+    </footer>
+
+<script>
+    // Hero Slideshow
+    let currentSlide = 0;
+    function moveSlide(direction) {
+        const track = document.getElementById('slideshowTrack');
+        const totalSlides = track.children.length;
+        
+        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+</script>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js">
+    
+</script>
+
+<script>
+
+    // TrackList slideTogglr
+    $(document).ready(function() {
+        // When the button is clicked...
+        $(".view-tracks-btn").click(function() {
+            // Find the tracklist right next to this button and slide it open/closed
+            $(this).next(".tracklist-content").slideToggle(400); 
+            // Bonus: Change the button text
+            $(this).text($(this).text() == 'View Tracks' ? 'Close' : 'View Tracks');
+        });
+    });
+
+    $(document).ready(function() {
+        // Sliding search for the Search Bar
+        $("#liveSearch").on("keyup", function() {
+            var value = $(this).val().toLowerCase().trim();
+            var $wrapper = $("#searchWrapper");
+            var $resultsContainer = $("#searchResults");
+            
+            if (value.length > 0) {
+                // Clear out previous search results
+                $resultsContainer.empty(); 
+                var matchCount = 0;
+
+                // 1. Search Albums and Clone Them
+                $(".album-item").each(function() {
+                    var textToSearch = $(this).text().toLowerCase();
+                    if (textToSearch.indexOf(value) > -1) {
+                        var $clone = $(this).clone();
+                        // Strip carousel positioning classes so it sits neatly in our grid
+                        $clone.attr('class', 'search-result-card');
+                        // Remove inline styles set by the carousel logic
+                        $clone.css({'position': 'relative', 'transform': 'none', 'opacity': '1', 'width': 'auto', 'z-index': '1'});
+                        $resultsContainer.append($clone);
+                        matchCount++;
+                    }
+                });
+
+                // 2. Search Artists and Clone Them
+                $(".artist-card").each(function() {
+                    var textToSearch = $(this).text().toLowerCase();
+                    if (textToSearch.indexOf(value) > -1) {
+                        var $clone = $(this).clone();
+                        // Turn it into the standard search result format
+                        $clone.attr('class', 'search-result-card');
+                        $clone.css({'transform': 'none', 'width': 'auto'});
+                        $resultsContainer.append($clone);
+                        matchCount++;
+                    }
+                });
+
+                // 3. Show the dropdown tray
+                if (matchCount > 0) {
+                    if (!$wrapper.is(":visible")) {
+                        $wrapper.slideDown(400); // Smoothly drags the page content down
+                    }
+                } else {
+                    $resultsContainer.html("<p style='color: #aaa; grid-column: 1 / -1; text-align: center; font-size: 1.2rem; width: 100%; margin: 20px 0;'>No results found for '" + value + "'</p>");
+                    if (!$wrapper.is(":visible")) {
+                        $wrapper.slideDown(400);
+                    }
+                }
+            } else {
+                // If search is empty, slide it back up
+                $wrapper.slideUp(400, function() {
+                    $resultsContainer.empty();
+                });
+            }
+        });
+
+        
+        // CHECK IF TITLES ARE TOO LONG & NEED MARQUEE
+        function initScrollingTitles() {
+            $('.carousel-item h3').each(function() {
+                let $h3 = $(this);
+                let $span = $h3.find('span');
+                
+                // Reset to calculate natural width
+                $h3.removeClass('scrolling-text');
+                
+                // Compare the span's actual width vs the parent h3's visible width
+                let overflow = $span[0].scrollWidth - $h3.width();
+                
+                if (overflow > 0) {
+                    $h3.addClass('scrolling-text');
+                    // Add 5px buffer so the last letter doesn't get squished
+                    $span.css('--scroll-amount', `-${overflow + 5}px`);
+                }
+            });
+        }
+
+        // Run calculation on load and if user resizes their browser window
+        initScrollingTitles();
+        $(window).on('resize', initScrollingTitles);
+
+
+        // ============================================
+        // FIXED ROTATING HOVER LOGIC FOR MULTIPLE ITEMS
+        // ============================================
+        let $items = $(".carousel-wrapper .carousel-item");
+        
+        // 1. Initialize the first 3 items and hide the rest
+        $items.addClass("pos-hidden"); 
+        $items.eq(0).removeClass("pos-hidden").addClass("pos-left");
+        $items.eq(1).removeClass("pos-hidden").addClass("pos-center");
+        $items.eq(2).removeClass("pos-hidden").addClass("pos-right");
+
+        let hoverTimer;
+
+        // 2. Cycle items on hover
+        $(".carousel-wrapper").on("mouseenter", ".carousel-item", function() {
+            let $this = $(this);
+            
+            // Wait for 1 second before sliding
+            hoverTimer = setTimeout(function() {
+                
+                let $left = $(".carousel-wrapper .pos-left");
+                let $center = $(".carousel-wrapper .pos-center");
+                let $right = $(".carousel-wrapper .pos-right");
+
+                if ($this.hasClass("pos-right")) {
+                    // Moving Right: Shift next item from the hidden pool
+                    let nextIndex = ($right.index() + 1) % $items.length;
+                    let $next = $items.eq(nextIndex);
+
+                    $left.removeClass("pos-left").addClass("pos-hidden");
+                    $center.removeClass("pos-center").addClass("pos-left");
+                    $right.removeClass("pos-right").addClass("pos-center");
+                    $next.removeClass("pos-hidden").addClass("pos-right");
+                    
+                } else if ($this.hasClass("pos-left")) {
+                    // Moving Left: Shift previous item from the hidden pool
+                    let prevIndex = ($left.index() - 1 + $items.length) % $items.length;
+                    let $prev = $items.eq(prevIndex);
+
+                    $right.removeClass("pos-right").addClass("pos-hidden");
+                    $center.removeClass("pos-center").addClass("pos-right");
+                    $left.removeClass("pos-left").addClass("pos-center");
+                    $prev.removeClass("pos-hidden").addClass("pos-left");
+                }
+                
+                // Recalculate marquee in case scaling caused an overflow change
+                setTimeout(initScrollingTitles, 1200); 
+
+            }, 2000); 
+
+        }).on("mouseleave", ".carousel-item", function() {
+            // Cancel the slide if the mouse leaves before the timer is up
+            clearTimeout(hoverTimer);
+        });
+    });
+    // ============================================
+// CAROUSEL LOGIC: HOVER + SWIPE + CLICK
+// ============================================
+let $items = $(".carousel-wrapper .carousel-item");
+
+// 1. Initialize the first 3 items and hide the rest
+$items.addClass("pos-hidden"); 
+$items.eq(0).removeClass("pos-hidden").addClass("pos-left");
+$items.eq(1).removeClass("pos-hidden").addClass("pos-center");
+$items.eq(2).removeClass("pos-hidden").addClass("pos-right");
+
+// --- MASTER ROTATION FUNCTION ---
+function rotateCarousel(direction) {
+    let $left = $(".carousel-wrapper .pos-left");
+    let $center = $(".carousel-wrapper .pos-center");
+    let $right = $(".carousel-wrapper .pos-right");
+
+    if (direction === "next") {
+        // Shift Everything Left (Bring right item to center)
+        let nextIndex = ($right.index() + 1) % $items.length;
+        let $next = $items.eq(nextIndex);
+
+        $left.removeClass("pos-left").addClass("pos-hidden");
+        $center.removeClass("pos-center").addClass("pos-left");
+        $right.removeClass("pos-right").addClass("pos-center");
+        $next.removeClass("pos-hidden").addClass("pos-right");
+    } else if (direction === "prev") {
+        // Shift Everything Right (Bring left item to center)
+        let prevIndex = ($left.index() - 1 + $items.length) % $items.length;
+        let $prev = $items.eq(prevIndex);
+
+        $right.removeClass("pos-right").addClass("pos-hidden");
+        $center.removeClass("pos-center").addClass("pos-right");
+        $left.removeClass("pos-left").addClass("pos-center");
+        $prev.removeClass("pos-hidden").addClass("pos-left");
+    }
+    
+    // Recalculate marquee just in case
+    setTimeout(initScrollingTitles, 1200);
+}
+
+// --- 1. HOVER & CLICK LOGIC ---
+let hoverTimer;
+$(".carousel-wrapper").on("mouseenter click", ".carousel-item", function(e) {
+    let $this = $(this);
+    
+    // If center is clicked, let the link open normally!
+    if ($this.hasClass("pos-center") && e.type === "click") return; 
+
+    // If side is clicked, prevent link from opening
+    if (!$this.hasClass("pos-center") && e.type === "click") e.preventDefault(); 
+
+    // Trigger hover timer
+    hoverTimer = setTimeout(function() {
+        if ($this.hasClass("pos-right")) {
+            rotateCarousel("next");
+        } else if ($this.hasClass("pos-left")) {
+            rotateCarousel("prev");
+        }
+    }, 1000); // 1 second hover delay
+
+}).on("mouseleave", ".carousel-item", function() {
+    clearTimeout(hoverTimer); // Cancel if mouse leaves early
+});
+
+// --- 2. SWIPE LOGIC (Touch & Mouse) ---
+let startX = 0;
+let isDragging = false;
+
+$(".carousel-wrapper").on("mousedown touchstart", function(e) {
+    isDragging = true;
+    // Get starting X coordinate (works for both mouse and touch)
+    startX = e.type === "touchstart" ? e.originalEvent.touches[0].clientX : e.clientX;
+});
+
+$(".carousel-wrapper").on("mouseup touchend mouseleave", function(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    
+    // Get ending X coordinate
+    let endX = e.type === "touchend" ? e.originalEvent.changedTouches[0].clientX : e.clientX;
+    let diffX = startX - endX;
+
+    // If the drag distance is greater than 50px, count it as a swipe
+    if (Math.abs(diffX) > 50) {
+        if (diffX > 0) {
+            rotateCarousel("next"); // Swiped left -> move carousel right
+        } else {
+            rotateCarousel("prev"); // Swiped right -> move carousel left
+        }
+        clearTimeout(hoverTimer); // Cancel any pending hovers to prevent double-skips
+    }
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

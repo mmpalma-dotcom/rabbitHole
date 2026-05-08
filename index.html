@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Mystery - Enter</title>
+    <link rel="icon" type="image/png" href="pictures/header.png">
+    <style>
+        :root {
+            --green: #6c9e6e;
+        }
+
+        body {
+            /* Sets your background image for the whole page */
+            background-color: #111; /* Fallback */
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--green);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden; /* Prevents scrollbars when the vinyl gets huge */
+            
+            /* Centers everything perfectly on the screen */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* --- THE VINYL VISUALS --- */
+        #vibe-loader {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 20px; /* Space between vinyl and text */
+        }
+
+        .vinyl-container {
+            position: relative;
+            width: clamp(150px, 25vw, 250px);
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            box-shadow: 0 30px 60px rgba(108, 158, 110, 0.3);
+            
+            /* Handles both the zoom AND the fade smoothly */
+            transition: transform 1.5s cubic-bezier(0.5, 0, 0.1, 1), opacity 1.2s ease-in;
+            transform-origin: center center;
+        }
+
+        /* The class added by JS to trigger the massive zoom */
+        .vinyl-container.expand-boom {
+            transform: scale(25); /* Zooms in 25x size to cover the screen! */
+            opacity: 0;           /* Fades out */
+        }
+
+        /* --- NEW: THE CUSTOM VINYL IMAGE --- */
+        .vinyl-image-spin {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%; /* Forces the image to be perfectly circular */
+            object-fit: cover;  /* Ensures the image fills the circle without stretching */
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            animation: rotateVinyl 3s linear infinite; /* Normal spinning */
+            display: block;
+        }
+
+        /* Speed up the spinning while it zooms! */
+        .vinyl-container.expand-boom .vinyl-image-spin {
+            animation: rotateVinyl 0.8s linear infinite; 
+        }
+
+        @keyframes rotateVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- THE TEXT & BUTTON BENEATH THE VINYL --- */
+        .overlay-content {
+            position: relative;
+            z-index: 5;
+            transition: opacity 0.5s ease; /* Smooth fade out */
+        }
+
+        .overlay-content.hide {
+            opacity: 0;
+            pointer-events: none; /* Stops users from clicking multiple times */
+        }
+
+        h1 {
+            margin: 10px 20px;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        p {
+            margin: 10px 20px 30px;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        del { font-style: italic; }
+
+        .enter-btn {
+            display: inline-block;
+            color: #6c9e6e;
+            text-decoration: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 12px 25px;
+            border-radius: 200px;
+            border-top-left-radius: 0px;
+            border-bottom-left-radius: 0px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 1px solid rgba(108, 158, 110, 0.4);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .enter-btn::after {
+            content: " ➜";
+            margin-left: 10px;
+        }
+
+        .enter-btn:hover {
+            background-color: var(--green);
+            color: #000;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="vibe-loader">
+        <div class="vinyl-container" id="the-vinyl">
+            <img src="vinyl.png" alt="Spinning Vinyl" class="vinyl-image-spin">
+        </div>
+    </div>
+
+    <div class="overlay-content" id="the-content">
+        <h1 class="fade-in">Good Morning, It's Now <del>Today</del> Tomorrow</h1>
+        <p>Experience Mark Palma's Favorite Albums</p>
+        
+        <a href="homepage.html" class="enter-btn" id="enter-btn">Enter the Rabbit Hole</a>
+    </div>
+
+    <footer id="the-footer">
+        <small>© 2026 Mark Palma. All rights reserved. For Educational Purposes</small>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const enterBtn = document.getElementById('enter-btn');
+            const vinyl = document.getElementById('the-vinyl');
+            const content = document.getElementById('the-content');
+            const footer = document.getElementById('the-footer');
+
+            enterBtn.addEventListener('click', (e) => {
+                // 1. Prevent the browser from instantly going to homepage.html
+                e.preventDefault(); 
+
+                // 2. Fade out all the text and the footer
+                content.classList.add('hide');
+                footer.style.opacity = '0';
+                footer.style.transition = 'opacity 0.5s ease';
+
+                // 3. Trigger the massive "boom" scale up on the vinyl container
+                vinyl.classList.add('expand-boom');
+
+                // 4. Wait for the animation to finish (1.5 seconds) then jump to homepage
+                setTimeout(() => {
+                    // Grab the link from the button so we know where to go
+                    window.location.href = enterBtn.getAttribute('href');
+                }, 1500);
+            });
+        });
+    </script>
+
+</body>
+</html>
